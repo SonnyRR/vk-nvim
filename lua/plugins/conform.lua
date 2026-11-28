@@ -1,4 +1,5 @@
 local biome_config = vim.fn.stdpath 'config' .. '/biome.json'
+local markdownlint_config = vim.fn.stdpath 'config' .. '/.markdownlint-cli2.yaml'
 
 local M = {
   {
@@ -47,6 +48,11 @@ local M = {
               biome_config,
             }
           end,
+        },
+        ['markdownlint-cli2'] = {
+          -- `--config` is a base config: a local .markdownlint-cli2.yaml in the
+          -- tool's cwd is merged on top and takes precedence.
+          args = { '--fix', '--config', markdownlint_config, '$FILENAME' },
         },
       },
       formatters_by_ft = {

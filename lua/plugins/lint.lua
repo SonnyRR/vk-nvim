@@ -8,6 +8,8 @@ local function clear_lint_diagnostics(bufnr)
   end
 end
 
+local markdownlint_config = vim.fn.stdpath 'config' .. '/.markdownlint-cli2.yaml'
+
 local M = {
   { -- Linting
     'mfussenegger/nvim-lint',
@@ -31,6 +33,12 @@ local M = {
     },
     config = function()
       local lint = require 'lint'
+      -- Same base config as the formatter, repo-local config overrides it.
+      lint.linters['markdownlint-cli2'].args = {
+        '--config',
+        markdownlint_config,
+        '-',
+      }
       lint.linters_by_ft = {
         markdown = { 'markdownlint-cli2' },
         scss = { 'biomejs' },

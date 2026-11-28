@@ -1,0 +1,9 @@
+# Global markdownlint-cli2 rules. Passed as a base config via `--config` in
+# lua/plugins/conform.lua and lua/plugins/lint.lua; any .markdownlint-cli2.yaml
+# in the current directory (or below) is merged on top and takes precedence.
+config:
+  MD013: false # line length
+  MD033: false # inline HTML
+  MD041: false # first line heading
+  MD024:
+    siblings_only: true
