@@ -182,6 +182,7 @@ local M = {
       tailwindcss = {},
       yq = {},
       tflint = {},
+      ['markdownlint-cli2'] = {},
     }
 
     -- Ensure the servers and tools above are installed
