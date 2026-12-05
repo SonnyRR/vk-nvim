@@ -8,7 +8,7 @@ A nvim configuration with sensible defaults. Supports `C#`, `Elixir`, `Lua`, `JS
 
 ## 🗂️ Config Structure
 
-```
+```txt
 📦 vk-nvim
 ├── init.lua                  # Entry point, requires options, keymaps, & lazy
 ├── lua/                      # Lua source directory
@@ -21,7 +21,7 @@ A nvim configuration with sensible defaults. Supports `C#`, `Elixir`, `Lua`, `JS
 │       ├── autocompletion.lua    # blink.cmp + LuaSnip completion
 │       ├── autopairs.lua         # Auto-close brackets & quotes
 │       ├── conform.lua           # Code formatting
-│       ├── debug.lua             # DAP integration (nvim-dap + nvim-dap-ui)
+│       ├── debug.lua             # DAP integration (nvim-dap + nvim-dap-view)
 │       ├── dotnet.lua            # .NET development (easy-dotnet.nvim)
 │       ├── dracula.lua           # Dracula colorscheme
 │       ├── gitsigns.lua          # Git gutter signs & keymaps
@@ -125,7 +125,7 @@ nvim --headless "+Lazy! sync" +qa
 
 | Minimum | CI / Recommended |
 | ------- | ---------------- |
-| 0.10+   | 0.12.5           |
+| 0.12+   | 0.12.6           |
 
 The configuration is validated in CI against **Neovim 0.12.5** and requires **0.10+** (enforced by the built-in health check). It uses vim.lsp.config (0.11+), vim.treesitter (0.10+), and other modern APIs.
 

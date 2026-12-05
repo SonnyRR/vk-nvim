@@ -1,11 +1,8 @@
 local M = {
   'mfussenegger/nvim-dap',
   dependencies = {
-    -- Creates a beautiful debugger UI
-    'rcarriga/nvim-dap-ui',
-
-    -- Required dependency for nvim-dap-ui
-    'nvim-neotest/nvim-nio',
+    -- Single-window debugger UI (replaces nvim-dap-ui)
+    'igorlfs/nvim-dap-view',
 
     -- Installs the debug adapters for you
     'mason-org/mason.nvim',
@@ -54,19 +51,36 @@ local M = {
       end,
       desc = 'Debug: Set Breakpoint Condition',
     },
-    -- Toggle to see last session result. Without this, you can't see session output in case of unhandled exception.
     {
       '<F7>',
       function()
-        require('dapui').toggle()
+        require('dap-view').toggle()
       end,
-      desc = 'Debug: See last session result.',
+      desc = 'Debug: Toggle Debug View',
+    },
+    {
+      'K',
+      function()
+        if require('dap').session() then
+          require('dap-view').hover()
+        elseif vim.lsp.get_clients({ bufnr = 0 })[1] then
+          vim.lsp.buf.hover()
+        end
+      end,
+      desc = 'Hover: LSP docs / debugger variable',
+    },
+    {
+      '<leader>K',
+      function()
+        if require('dap').session() then
+          require('dap-view').hover()
+        end
+      end,
+      desc = 'Debug: Hover variable (or selection)',
+      mode = { 'n', 'x' },
     },
   },
   config = function()
-    local dap = require 'dap'
-    local dapui = require 'dapui'
-
     require('mason-nvim-dap').setup {
       -- Makes a best effort to setup the various debuggers with
       -- reasonable debug configurations
@@ -80,83 +94,28 @@ local M = {
       },
     }
 
-    -- Dap UI setup
-    -- For more information, see |:help nvim-dap-ui|
-    dapui.setup {
-      expand_lines = true,
-      element_mappings = {},
-      floating = {
-        border = 'single',
-        mappings = {
-          close = { 'q', '<Esc>' },
+    -- nvim-dap-view puts every view behind one winbar, and the console can be
+    -- merged into that same window: one small split instead of dap-ui's two.
+    -- See |:help dap-view-configuration|.
+    require('dap-view').setup {
+      winbar = {
+        -- Only the sections used day to day; kept short for laptop screens.
+        sections = { 'watches', 'scopes', 'breakpoints', 'threads', 'repl', 'console' },
+        default_section = 'scopes',
+        controls = {
+          enabled = true,
+          position = 'right',
         },
       },
-      mappings = {
-        edit = 'e',
-        expand = { '<CR>', '<2-LeftMouse>' },
-        open = 'o',
-        remove = 'd',
-        repl = 'r',
-        toggle = 't',
+      windows = {
+        position = 'below',
+        size = 0.25,
       },
-      render = {
-        indent = 1,
-        max_value_lines = 100,
-      },
-      force_buffers = true,
-      layouts = {
-        {
-          elements = {
-            {
-              id = 'scopes',
-              size = 0.25,
-            },
-            {
-              id = 'breakpoints',
-              size = 0.25,
-            },
-            {
-              id = 'stacks',
-              size = 0.25,
-            },
-            {
-              id = 'watches',
-              size = 0.25,
-            },
-          },
-          position = 'left',
-          size = 40,
-        },
-        {
-          elements = {
-            {
-              id = 'repl',
-              size = 0.5,
-            },
-            {
-              id = 'console',
-              size = 0.5,
-            },
-          },
-          position = 'bottom',
-          size = 10,
-        },
-      },
-      icons = { expanded = '▾', collapsed = '▸', current_frame = '*' },
-      controls = {
-        enabled = true,
-        element = 'repl',
-        icons = {
-          pause = '⏸',
-          play = '▶',
-          step_into = '⏎',
-          step_over = '⏭',
-          step_out = '⏮',
-          step_back = '◁',
-          run_last = '▶▶',
-          terminate = '⏹',
-          disconnect = '⏏',
-        },
+      -- Replaces the old dap.listeners open/close hooks.
+      auto_toggle = true,
+      -- easy-dotnet already adds inline .NET variable values; avoid duplicates.
+      virtual_text = {
+        enabled = false,
       },
     }
 
@@ -185,12 +144,8 @@ local M = {
       vim.fn.sign_define(tp, { text = icon, texthl = hl, numhl = hl })
     end
 
-    -- special variables viewer specific for .NET
+    -- UI-agnostic .NET variable viewer (works with nvim-dap-view).
     require('easy-dotnet.netcoredbg').register_dap_variables_viewer()
-
-    dap.listeners.after.event_initialized['dapui_config'] = dapui.open
-    dap.listeners.before.event_terminated['dapui_config'] = dapui.close
-    dap.listeners.before.event_exited['dapui_config'] = dapui.close
   end,
 }
 
