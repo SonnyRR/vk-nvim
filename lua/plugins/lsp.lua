@@ -68,6 +68,11 @@ local M = {
         -- For example, in C this would take you to the header.
         map('gD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
 
+        -- Show all overload signatures for the symbol under the cursor (e.g. in C# docs).
+        -- With noice, the popup lists every signature at once; press gK again to focus it
+        -- and scroll through them with <C-d>/<C-u>.
+        map('gK', vim.lsp.buf.signature_help, 'Signature [H]elp', { 'n', 'i' })
+
         -- The following two autocommands are used to highlight references of the
         -- word under your cursor when your cursor rests there for a little while.
         -- See `:help CursorHold` for information about when this is executed
