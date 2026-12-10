@@ -89,9 +89,6 @@ local M = {
       -- You can provide additional configuration to the handlers,
       -- see mason-nvim-dap README for more information
       handlers = {},
-      ensure_installed = {
-        'netcoredbg',
-      },
     }
 
     -- nvim-dap-view puts every view behind one winbar, and the console can be
@@ -143,9 +140,6 @@ local M = {
       local hl = (type == 'Stopped') and 'DapStop' or 'DapBreak'
       vim.fn.sign_define(tp, { text = icon, texthl = hl, numhl = hl })
     end
-
-    -- UI-agnostic .NET variable viewer (works with nvim-dap-view).
-    require('easy-dotnet.netcoredbg').register_dap_variables_viewer()
   end,
 }
 

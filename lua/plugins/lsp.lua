@@ -156,7 +156,6 @@ local M = {
           },
         },
       },
-      roslyn_ls = {},
       angularls = {
         -- Attaches to `html` filetypes. Without this, core falls back to the
         -- cwd when no workspace is found and ngserver starts in plain
@@ -177,7 +176,6 @@ local M = {
           }, ','),
         },
       },
-      netcoredbg = {},
       ts_ls = {},
       biome = {},
       expert = {},

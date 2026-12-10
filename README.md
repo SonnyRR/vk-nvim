@@ -105,6 +105,8 @@ For the .NET SDK, follow the [official Microsoft installation guide](https://lea
 
 ```sh
 dotnet tool install -g easydotnet
+dotnet tool install -g roslyn-language-server
+dotnet tool install -g sharpdbg.cli
 dotnet tool install -g dotnet-outdated-tool
 dotnet tool install -g dotnet-ef
 ```
