@@ -62,6 +62,7 @@ winget install BurntSushi.ripgrep.MSVC
 winget install junegunn.fzf
 winget install sharkdp.fd
 winget install Microsoft.DotNet.SDK.10
+winget install Microsoft.DotNet.SDK.11
 winget install OpenJS.NodeJS
 
 npm install -g tree-sitter-cli
@@ -76,6 +77,7 @@ brew install ripgrep
 brew install fzf
 brew install fd
 brew install --cask dotnet-sdk@10
+brew install --cask dotnet-sdk@11
 brew install node
 brew install tree-sitter-cli
 ```
@@ -86,17 +88,17 @@ brew install tree-sitter-cli
 
 ```sh
 # Debian / Ubuntu
-sudo apt install ripgrep fzf fd-find nodejs npm
+sudo apt install ripgrep fzf fd-find git nodejs
 ```
 
 ```sh
 # Fedora / RHEL
-sudo dnf install ripgrep fzf fd-find nodejs
+sudo dnf install ripgrep fzf fd-find git nodejs
 ```
 
 ```sh
 # OpenSUSE Tumbleweed
-sudo zypper install ripgrep fzf fd nodejs
+sudo zypper install ripgrep fzf fd git nodejs
 ```
 
 For the .NET SDK, follow the [official Microsoft installation guide](https://learn.microsoft.com/dotnet/core/install/linux).
@@ -129,7 +131,7 @@ nvim --headless "+Lazy! sync" +qa
 | ------- | ---------------- |
 | 0.12+   | 0.12.7           |
 
-The configuration is validated in CI against **Neovim 0.12.7** and requires **0.10+** (enforced by the built-in health check). It uses vim.lsp.config (0.11+), vim.treesitter (0.10+), and other modern APIs.
+The configuration is validated in CI against **Neovim 0.12.7** and requires **0.12+** (enforced by the built-in health check). It uses vim.lsp.config (0.12+), vim.treesitter (0.12+), and other modern APIs.
 
 ## ⚗️ XDG Base Directory Variables
 
