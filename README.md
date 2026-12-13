@@ -42,10 +42,12 @@ A nvim configuration with sensible defaults. Supports `C#`, `Elixir`, `Lua`, `JS
 │       └── which-key.lua         # Keybinding popup
 ├── lazy-lock.json            # Locked plugin versions
 ├── .editorconfig             # EditorConfig formatting
+├── .markdownlint-cli2.yaml   # Global markdownlint-cli2 rules
 ├── .stylua.toml              # StyLua formatter config
 ├── biome.json                # Biome formatter/linter config
-├── neovim.yml                # CI workflow config
-└── selene.toml               # Selene linter config
+├── neovim.yml                # Selene globals for the Neovim Lua API
+├── selene.toml               # Selene linter config
+└── .github/workflows/ci.yml  # CI workflow
 ```
 
 ## 🧩 Pre-requisites
