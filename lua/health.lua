@@ -1,14 +1,14 @@
 local check_version = function()
   local verstr = tostring(vim.version())
   if not vim.version.ge then
-    vim.health.error(string.format("Neovim out of date: '%s'. Upgrade to 0.10+", verstr))
+    vim.health.error(string.format("Neovim out of date: '%s'. Upgrade to 0.12+", verstr))
     return
   end
 
-  if vim.version.ge(vim.version(), '0.10-dev') then
+  if vim.version.ge(vim.version(), '0.12-dev') then
     vim.health.ok(string.format('Neovim %s', verstr))
   else
-    vim.health.error(string.format("Neovim out of date: '%s'. Upgrade to 0.10+", verstr))
+    vim.health.error(string.format("Neovim out of date: '%s'. Upgrade to 0.12+", verstr))
   end
 end
 
