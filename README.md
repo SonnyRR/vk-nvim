@@ -34,6 +34,7 @@ A nvim configuration with sensible defaults. Supports `C#`, `Elixir`, `Lua`, `JS
 │       ├── neotest.lua           # Test runner (Elixir, Jest, Vitest, Playwright, .NET)
 │       ├── noice.lua             # UI notifications & command-line
 │       ├── opencode.lua          # AI coding assistant
+│       ├── render-markdown.lua   # In-buffer Markdown rendering
 │       ├── snacks.lua            # Dashboard & quickfile
 │       ├── telescope.lua         # Fuzzy finder
 │       ├── todo-comments.lua     # TODO / FIXME comment highlighting

@@ -9,6 +9,7 @@ local M = {
         'diff',
         'lua',
         'markdown',
+        'markdown_inline',
         'luadoc',
         'regex',
         'json',
