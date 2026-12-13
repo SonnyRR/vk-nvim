@@ -186,6 +186,7 @@ local M = {
       yq = {},
       tflint = {},
       ['markdownlint-cli2'] = {},
+      xmlformatter = {},
     }
 
     -- Ensure the servers and tools above are installed
