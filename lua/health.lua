@@ -1,19 +1,19 @@
 local check_version = function()
   local verstr = tostring(vim.version())
   if not vim.version.ge then
-    vim.health.error(string.format("Neovim out of date: '%s'. Upgrade to 0.12+", verstr))
+    vim.health.error(string.format("Neovim out of date: '%s'. Upgrade to 0.13+", verstr))
     return
   end
 
-  if vim.version.ge(vim.version(), '0.12-dev') then
+  if vim.version.ge(vim.version(), '0.13-dev') then
     vim.health.ok(string.format('Neovim %s', verstr))
   else
-    vim.health.error(string.format("Neovim out of date: '%s'. Upgrade to 0.12+", verstr))
+    vim.health.error(string.format("Neovim out of date: '%s'. Upgrade to 0.13+", verstr))
   end
 end
 
 local check_system = function()
-  local uv = vim.uv or vim.loop
+  local uv = vim.uv
   local uname = uv.os_uname()
   vim.health.info(('OS: %s %s'):format(uname.sysname, uname.release))
   vim.health.info(('Arch: %s'):format(uname.machine))

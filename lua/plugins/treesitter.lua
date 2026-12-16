@@ -37,7 +37,7 @@ local M = {
         'terraform',
       }
 
-      if vim.loop.os_uname().sysname == 'Windows_NT' then
+      if vim.uv.os_uname().sysname == 'Windows_NT' then
         -- NOTE: On Windows NT systems, make sure you install GCC from WinLibs.com
         -- Zig no longer works for all parsers, since 'nvim-treesitter'
         -- refactored the plugin and moved from the 'master' to te 'main' branch

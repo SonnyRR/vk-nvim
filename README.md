@@ -132,9 +132,9 @@ nvim --headless "+Lazy! sync" +qa
 
 | Minimum | CI / Recommended |
 | ------- | ---------------- |
-| 0.12+   | 0.12.7           |
+| 0.13+   | 0.13.0           |
 
-The configuration is validated in CI against **Neovim 0.12.7** and requires **0.12+** (enforced by the built-in health check). It uses vim.lsp.config (0.12+), vim.treesitter (0.12+), and other modern APIs.
+The configuration is validated in CI against **Neovim 0.13.0** and requires **0.13+** (enforced by the built-in health check). It uses vim.lsp.config (0.12+), vim.treesitter (0.12+), and other modern APIs.
 
 ## ⚗️ XDG Base Directory Variables
 

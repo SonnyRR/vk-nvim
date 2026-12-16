@@ -6,7 +6,7 @@ on:
     branches: [master]
 
 env:
-  NEOVIM_VERSION: "0.12.7"
+  NEOVIM_VERSION: "0.13.0"
 
 permissions:
   contents: read
